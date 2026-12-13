@@ -100,7 +100,7 @@ export const experience = {
       org: "Freelance",
       logoText: "Freelance",
       logoBg: "#181818",
-      role: "Self-employed full-stack developer. I founded Good Fights and was its sole developer, bringing this iOS and Android app to life with React Native, TypeScript, Node, Next, Postgres, Prisma, Docker, AI enrichments and all infrastructure. It evolved from Fighting Tomatoes, the interactive web app I built and ran from 2016 to 2025 out of vanilla JavaScript, PHP, CSS, MySQL and Python. Think Rotten Tomatoes for combat sports events. I built Swipe Racer, a multiplayer racing game that runs in the browser. I have also built and maintained websites for businesses, e-commerce stores and non-profits in WordPress, WooCommerce, PHP and static HTML.",
+      role: "I have built projects for local businesses, non-profits/advocacy, e-commerce, affiliate, video game industry, browser games, web apps, iOS and Android mobile apps. I am capable in any full stack and can oversee projects end-to-end.",
       type: "Developer" as Role,
     },
     {
