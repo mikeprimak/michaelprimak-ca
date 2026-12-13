@@ -94,13 +94,13 @@ export const experience = {
     "Customer Relations, Team Coordination and Full Stack Coding",
   timeline: [
     {
-      // Good Fights, Swipe Racer and client websites are one entry (Mike, 2026-12-12). No logo
+      // Good Fights, Fighting Tomatoes, Swipe Racer and client websites are one entry (Mike, 2026-12-12). No logo
       // file: the tile shows `logoText`. The two products keep their own cards in Projects.
       when: "2012 – now",
       org: "Freelance",
       logoText: "Freelance",
       logoBg: "#181818",
-      role: "Self-employed full-stack developer. I founded Good Fights and was its sole developer, bringing this iOS and Android app to life with React Native, TypeScript, Node, Next, Postgres, Prisma, Docker, AI enrichments and all infrastructure. I built Swipe Racer, a multiplayer racing game that runs in the browser. I have also built and maintained websites for businesses, e-commerce stores and non-profits in WordPress, WooCommerce, PHP and static HTML.",
+      role: "Self-employed full-stack developer. I founded Good Fights and was its sole developer, bringing this iOS and Android app to life with React Native, TypeScript, Node, Next, Postgres, Prisma, Docker, AI enrichments and all infrastructure. It evolved from Fighting Tomatoes, the interactive web app I built and ran from 2016 to 2025 out of vanilla JavaScript, PHP, CSS, MySQL and Python. Think Rotten Tomatoes for combat sports events. I built Swipe Racer, a multiplayer racing game that runs in the browser. I have also built and maintained websites for businesses, e-commerce stores and non-profits in WordPress, WooCommerce, PHP and static HTML.",
       type: "Developer" as Role,
     },
     {
@@ -123,14 +123,6 @@ export const experience = {
       logo: "/logos/wellnessliving.png",
       role: "I was the White Label App Department Coordinator. I coordinated a team of developers, designers and support staff delivering white-label mobile apps to B2B clients.",
       type: "Coordinator" as Role,
-    },
-    {
-      when: "2016 – 2025",
-      org: "Fighting Tomatoes",
-      logo: "/logos/fighting-tomatoes.png",
-      logoBg: "#181818",
-      role: 'I built and ran the interactive web app "Fighting Tomatoes" out of vanilla JavaScript, PHP, CSS, MySQL and Python. Think Rotten Tomatoes for combat sports events. This evolved into the "Good Fights" mobile app.',
-      type: "Developer" as Role,
     },
   ],
   education: ["Big Data Analytics, Georgian College"],
