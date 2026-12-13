@@ -22,7 +22,7 @@ export function Volunteer() {
               className="grid grid-cols-1 items-center gap-7 rounded-3xl bg-bg2 p-7 sm:p-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-12"
             >
               <div className="text-center lg:text-left">
-                {logo && (
+                {logo?.logo && (
                   <span
                     className="mx-auto flex h-28 w-56 items-center justify-center rounded-2xl border border-line bg-white p-3 lg:mx-0"
                     style={"logoBg" in logo ? { backgroundColor: logo.logoBg } : undefined}

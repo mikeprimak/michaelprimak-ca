@@ -2,7 +2,8 @@
  * Case studies. In the Good Fights entry, `{users}`, `{fightRatings}`, `{reviews}`, `{fights}`,
  * `{events}`, `{fighters}` are replaced with live numbers when the page renders
  * (src/lib/good-fights.ts), so the copy stays in step with production. To add a project: append an object here - the home page card and
- * the /work/<slug> page are generated from it. Keep `featured` on exactly one; `volunteer`
+ * the /work/<slug> page are generated from it. `featured` projects each get a full-width card
+ * in Projects, in this order (Good Fights and Swipe Racer since 2026-12-12); `volunteer`
  * entries render in the Volunteer section instead of Projects.
  * Anything in [square brackets] is a placeholder still to be filled in.
  */
@@ -18,6 +19,8 @@ export type Project = {
   /** Short label pair shown on the small home cards, e.g. "Business site · Booking". */
   kind: string;
   featured?: boolean;
+  /** 2:1 wordmark tile on the featured card (public/logos), with the tile's background colour. */
+  logo?: { src: string; bg?: string };
   /** Volunteer work: shown in the Volunteer section instead of Projects. */
   volunteer?: boolean;
   /** Logo or icon shown on cards. Path under /public. */
@@ -62,6 +65,7 @@ export const projects: Project[] = [
     ],
     kind: "iOS, Android & Web",
     featured: true,
+    logo: { src: "/logos/good-fights.png", bg: "#181818" },
     image: { src: "/good-fights-icon.png", alt: "Good Fights app icon", kind: "icon" },
     screenshots: [
       {
@@ -136,6 +140,89 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "swipe-racer",
+    title: "Swipe Racer",
+    summary:
+      "A racing game that runs in your phone's browser. Swipe to change lanes, hit boosts and dodge pylons, alone or against up to 8 friends on live video.",
+    deck: "A mobile-first racing game in the browser. Your live camera face is your driver, and up to 8 friends can race each other while video chatting.",
+    tags: [
+      "JavaScript",
+      "HTML Canvas",
+      "Web Audio",
+      "LiveKit · WebRTC",
+      "MediaPipe",
+      "Cloudflare Workers",
+      "Vercel",
+    ],
+    kind: "Browser game for phones",
+    featured: true,
+    logo: { src: "/logos/swipe-racer.png", bg: "#070b18" },
+    image: { src: "/logos/swipe-racer.png", alt: "Swipe Racer logo", kind: "artwork" },
+    screenshots: [
+      {
+        src: "/swipe-racer-title.png",
+        width: 750,
+        height: 1520,
+        alt: "Swipe Racer title screen: a Multiplayer Mode button, a one-minute Driving School, the Track of the Day panel for Neon City with its world record, and a list of races starting with Los Angeles, Phosphor City, Shanghai, Acapulco and Agra.",
+      },
+      {
+        src: "/swipe-racer-race-1.png",
+        width: 750,
+        height: 1520,
+        alt: "A race in Los Angeles: the player's cart seen from behind on a multi-lane road, with a speedometer bar across the top and a boost meter on the left.",
+      },
+      {
+        src: "/swipe-racer-race-2.png",
+        width: 750,
+        height: 1520,
+        alt: "A race in Phosphor City, drawn in amber lines on black: the cart heads into a tunnel of glowing frames with boost strips and a pylon ahead, a full boost meter on the left.",
+      },
+    ],
+    screenshotKind: "phone",
+    meta: [
+      { label: "Role", value: "Designer · sole developer" },
+      { label: "Platforms", value: "Any phone or desktop browser, nothing to install" },
+      {
+        label: "Stack",
+        value:
+          "JavaScript on HTML Canvas with no framework, Web Audio, MediaPipe face tracking, LiveKit video and voice, a Cloudflare Workers game server on Durable Objects, hosting and API functions on Vercel",
+      },
+    ],
+    links: [{ label: "swiperacer.com", href: "https://swiperacer.com" }],
+    problem: [
+      "Racing games on phones usually mean an app-store download, an account and a tutorial. I wanted one a friend could open from a link and understand at a glance: swipe to change lanes, hit the boosts, dodge the pylons.",
+      "It also had to be something to play together. Each player's live front-camera face rides in their cart, and friends can see and hear each other while they race.",
+    ],
+    shipped: [
+      "Twelve races, each with its own road, scenery and song, plus a Driving School tutorial and a Track of the Day time trial.",
+      "Multiplayer for up to 8 players with live video and voice, joined from an invite link.",
+      "Face tracking in the browser that finds each player's face in their camera and puts it in the driver's seat.",
+      "A game server on Cloudflare Workers that runs each race room, checks finish times and keeps the world records.",
+      "A ghost racer: your best run, or the world record's, drives beside you. Every time earns a grade from A+ to D against everyone's best times.",
+      "A song for every race and an engine note that follows your speed, played through Web Audio.",
+      "53 automated test files covering the race rules, the netcode and the game server.",
+    ],
+    hardParts: [
+      {
+        title: "Understood at a glance",
+        body: "The players are not gamers. Every screen and every race has to make sense in seconds, so the controls are a swipe left or right and a swipe up to spend a boost, and a one-minute Driving School covers the rest.",
+      },
+      {
+        title: "Smooth on an ordinary phone",
+        body: "The whole game is drawn on a 2D canvas, frame by frame, while the same phone may be running a video call and face tracking. Keeping it smooth meant measuring where frames were dropped, race by race, and fixing the cause.",
+      },
+      {
+        title: "Fair racing over the network",
+        body: "Players are on different phones and connections. The game server runs the room, carries times from one race to the next, and checks every record against the race itself before keeping it.",
+      },
+    ],
+    outcome: [
+      { value: "12", label: "races, each with its own road and song" },
+      { value: "8", label: "players in one race, on live video" },
+      { value: "Live", label: "at swiperacer.com" },
+    ],
+  },
+  {
     slug: "lgbt-voice-tanzania",
     title: "LGBT Voice Tanzania",
     summary:
@@ -182,7 +269,7 @@ export const projects: Project[] = [
 // "The big challenges" titles wrap onto a second line when they need to (Mike supplied a
 // 44-character title on 2026-09-17, which ended the earlier one-line rule).
 
-export const featuredProject = projects.find((p) => p.featured) ?? projects[0];
-export const otherProjects = projects.filter((p) => p !== featuredProject && !p.volunteer);
+export const featuredProjects = projects.filter((p) => p.featured);
+export const otherProjects = projects.filter((p) => !p.featured && !p.volunteer);
 export const volunteerProjects = projects.filter((p) => p.volunteer);
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

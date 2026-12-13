@@ -20,7 +20,12 @@ export function Experience() {
               className="my-1 flex h-[72px] w-[144px] items-center justify-center rounded-xl border border-line bg-white p-2.5 sm:my-0 sm:h-[88px] sm:w-[176px]"
               style={"logoBg" in row ? { backgroundColor: row.logoBg } : undefined}
             >
-              <Image src={row.logo} alt={`${row.org} logo`} width={400} height={200} sizes="(min-width: 640px) 176px, 144px" className="h-full w-full object-contain" />
+              {row.logo ? (
+                <Image src={row.logo} alt={`${row.org} logo`} width={400} height={200} sizes="(min-width: 640px) 176px, 144px" className="h-full w-full object-contain" />
+              ) : (
+                // A row with no company logo (Freelance) shows its name as the wordmark.
+                <span aria-hidden="true" className="serif text-[22px] text-white sm:text-[26px]">{row.logoText}</span>
+              )}
             </span>
             <span className="text-xl">
               {row.org}

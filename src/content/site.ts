@@ -74,10 +74,10 @@ export const about = {
 };
 
 export const work = {
-  eyebrow: "An Example Of My",
-  heading: "Full-Stack Mobile Development",
+  eyebrow: "Browse My",
+  heading: "Projects",
   intro:
-    "Good Fights is an example of my full-stack mobile development work. I founded it and built every part of it.",
+    "Good Fights and Swipe Racer are two examples of my full-stack development work. I founded both and built every part of them.",
 };
 
 export const volunteer = {
@@ -94,11 +94,13 @@ export const experience = {
     "Customer Relations, Team Coordination and Full Stack Coding",
   timeline: [
     {
-      when: "Sept 2025 – Nov 2026",
-      org: "Good Fights",
-      logo: "/logos/good-fights.png",
+      // Good Fights, Swipe Racer and client websites are one entry (Mike, 2026-12-12). No logo
+      // file: the tile shows `logoText`. The two products keep their own cards in Projects.
+      when: "2012 – now",
+      org: "Freelance",
+      logoText: "Freelance",
       logoBg: "#181818",
-      role: "I was the founder and sole developer, bringing this iOS and Android app to life. I am responsible for the full stack: React Native, TypeScript, Node, Next, Postgres, Prisma, Docker, AI enrichments and all infrastructure. A demonstration of my ability to execute every stage of app development.",
+      role: "Self-employed full-stack developer. I founded Good Fights and was its sole developer, bringing this iOS and Android app to life with React Native, TypeScript, Node, Next, Postgres, Prisma, Docker, AI enrichments and all infrastructure. I built Swipe Racer, a multiplayer racing game that runs in the browser. I have also built and maintained websites for businesses, e-commerce stores and non-profits in WordPress, WooCommerce, PHP and static HTML.",
       type: "Developer" as Role,
     },
     {

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { featuredProject, otherProjects, type Project } from "@/content/projects";
-import { experience, work } from "@/content/site";
+import { featuredProjects, otherProjects, type Project } from "@/content/projects";
+import { work } from "@/content/site";
 import { getLiveStats, type LiveStats } from "@/lib/good-fights";
 import { Eyebrow, Section, SectionHeading, TextLink } from "./ui";
 
@@ -132,40 +132,46 @@ function Thumb({ project }: { project: Project }) {
   );
 }
 
+/** One full-width card per featured project: wordmark tile, summary and screenshots. */
+function FeaturedCard({ project: f, stats }: { project: Project; stats: LiveStats | null }) {
+  return (
+    <div className="mb-7 grid grid-cols-1 items-center gap-7 rounded-3xl bg-bg2 p-7 sm:p-12 lg:grid-cols-2 lg:gap-12">
+      {/* The same 2:1 wordmark tile as the Experience section, centred on phones. */}
+      <div className="text-center sm:text-left">
+        {f.logo && (
+          <span
+            className="mx-auto mb-[22px] flex h-28 w-56 items-center justify-center rounded-2xl bg-white p-3 sm:mx-0 sm:h-[88px] sm:w-44"
+            style={f.logo.bg ? { backgroundColor: f.logo.bg } : undefined}
+          >
+            <Image src={f.logo.src} alt={`${f.title} logo`} width={400} height={200} sizes="224px" className="h-full w-full object-contain" />
+          </span>
+        )}
+        <h3 className="serif mb-3.5 text-[32px] leading-[1.08] sm:text-[40px]">
+          <Link href={`/work/${f.slug}`} className="hover:text-accent">
+            {f.title}
+          </Link>
+        </h3>
+        <p className="mb-[22px] text-ink2">{f.summary}</p>
+        <p className="mb-7 text-[15px] text-ink3">{f.kind}</p>
+        {stats && <LiveNumbers stats={stats} />}
+        <TextLink href={`/work/${f.slug}`}>Read the case study</TextLink>
+      </div>
+      <FeaturedShots project={f} />
+    </div>
+  );
+}
+
 export async function Work() {
-  const f = featuredProject;
-  const stats = f.architecture === "good-fights" ? await getLiveStats() : null;
-  // The featured card shows the same logo tile as the project's row in Experience.
-  const logo = experience.timeline.find((row) => row.org === f.title);
+  // Only Good Fights has live numbers; fetch them once if it is on the page.
+  const stats = featuredProjects.some((p) => p.architecture === "good-fights") ? await getLiveStats() : null;
   return (
     <Section id="work">
       <Eyebrow label={work.eyebrow} readId="work" />
       <SectionHeading intro={work.intro}>{work.heading}</SectionHeading>
 
-      {/* Featured */}
-      <div className="mb-7 grid grid-cols-1 items-center gap-7 rounded-3xl bg-bg2 p-7 sm:p-12 lg:grid-cols-2 lg:gap-12">
-        {/* The same wordmark tile as the Experience section, centred on phones. */}
-        <div className="text-center sm:text-left">
-          {logo && (
-            <span
-              className="mx-auto mb-[22px] flex h-28 w-56 items-center justify-center rounded-2xl bg-white p-3 sm:mx-0 sm:h-[88px] sm:w-44"
-              style={"logoBg" in logo ? { backgroundColor: logo.logoBg } : undefined}
-            >
-              <Image src={logo.logo} alt={`${f.title} logo`} width={400} height={200} sizes="224px" className="h-full w-full object-contain" />
-            </span>
-          )}
-          <h3 className="serif mb-3.5 text-[32px] leading-[1.08] sm:text-[40px]">
-            <Link href={`/work/${f.slug}`} className="hover:text-accent">
-              {f.title}
-            </Link>
-          </h3>
-          <p className="mb-[22px] text-ink2">{f.summary}</p>
-          <p className="mb-7 text-[15px] text-ink3">{f.kind}</p>
-          {stats && <LiveNumbers stats={stats} />}
-          <TextLink href={`/work/${f.slug}`}>Read the case study</TextLink>
-        </div>
-        <FeaturedShots project={f} />
-      </div>
+      {featuredProjects.map((p) => (
+        <FeaturedCard key={p.slug} project={p} stats={p.architecture === "good-fights" ? stats : null} />
+      ))}
 
       {/* Others (none at the moment; the grid renders only when there are some) */}
       {otherProjects.length > 0 && (
