@@ -49,3 +49,7 @@ design/mock/*.dc.html
 
 # Original full-size photos (multi-MB); the cropped web versions live in public/
 reference/photo-sources/
+
+# private working notes and signature, kept on this computer only
+HANDOFF*
+resume/signature.png

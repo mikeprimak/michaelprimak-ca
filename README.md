@@ -25,4 +25,4 @@ Every push to `main` deploys to production on Vercel; every other branch gets a 
 
 ## Design
 
-The approved design mock and its source are in `design/mock/`. `HANDOFF.md` is the running project brief.
+The approved design mock and its source are in `design/mock/`.
